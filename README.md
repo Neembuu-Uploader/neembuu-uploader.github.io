@@ -20,6 +20,13 @@ The number of supported hosts is not built in: the page reads it in the browser
 from the plugin index that the main repository publishes at
 `/neembuu-uploader/updates/v3.1/index.json`.
 
+## The guide
+
+[`src/guide.html`](src/guide.html) is a static page: it does not change with
+releases. Its screenshots are in [`src/guide/`](src/guide/); they were painted
+from the app's own windows at twice their size, so keep any new ones at 2x and
+set `width` and `height` to half their pixel size.
+
 Do not add a top-level `neembuu-uploader/` folder here: that path belongs to the
 main repository's own GitHub Pages site, which serves the host plugins.
 

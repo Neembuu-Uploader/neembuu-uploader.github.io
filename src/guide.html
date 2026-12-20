@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use Neembuu Uploader</title>
+<meta name="description" content="A step-by-step guide to Neembuu Uploader: choose files and hosts, run the upload queue, and keep the download and delete links.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero small">
+  <div class="wrap">
+    <p class="eyebrow"><a href="./">Neembuu Uploader</a> · Guide</p>
+    <h1>How to use Neembuu Uploader</h1>
+    <p class="lead">From your first start to a list of download links, in eight steps.</p>
+  </div>
+</header>
+
+<main class="guide">
+  <nav class="wrap toc" aria-label="Steps">
+    <ol>
+      <li><a href="#first-start">First start</a></li>
+      <li><a href="#files">Choose your files</a></li>
+      <li><a href="#hosts">Choose the hosts</a></li>
+      <li><a href="#queue">Add the files to the queue</a></li>
+      <li><a href="#run">Run the queue</a></li>
+      <li><a href="#links">Get your links</a></li>
+      <li><a href="#history">Find old uploads</a></li>
+      <li><a href="#accounts">Upload to your accounts</a></li>
+    </ol>
+    <p><a href="#settings">Settings</a></p>
+  </nav>
+
+  <section class="wrap" id="first-start">
+    <h2><span class="step">1</span> First start</h2>
+    <p>Download Neembuu Uploader from the <a href="./#download">home page</a>.
+      Run the Windows installer, or extract the archive and start Neembuu Uploader
+      from the extracted folder. With the download marked “Any system with Java”,
+      open <code>NeembuuUploader.jar</code>, or run
+      <code>java -jar NeembuuUploader.jar</code> in that folder.</p>
+    <figure class="narrow">
+      <img src="guide/language.png" width="262" height="267" alt="The Choose your language dialog, with a list of languages and the OK button">
+      <figcaption>On the first start, choose a language and click <b>OK</b>.</figcaption>
+    </figure>
+    <p>The app then opens its account window. You don't need an account to upload:
+      leave every field blank and click <b>Save</b>. You can add accounts later
+      (<a href="#accounts">step 8</a>).</p>
+  </section>
+
+  <section class="wrap" id="files">
+    <h2><span class="step">2</span> Choose your files</h2>
+    <p>Drag files from your file manager onto the window. You can also use the two
+      buttons on the right of the file box: the first picks one or more files, the
+      second picks a folder and takes every file in it, subfolders included.</p>
+    <figure class="wide">
+      <a href="guide/files-selected.png"><img src="guide/files-selected.png" width="1180" height="547" alt="The main window with “2 files selected..” in the file box, the hosts Litterbox.Catbox.moe, GoFile.io and Catbox.moe next to Selected Host(s), and an empty upload queue"></a>
+      <figcaption>Two files are selected. Next to <b>Selected Host(s)</b> are the hosts they will go to.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" id="hosts">
+    <h2><span class="step">3</span> Choose the hosts</h2>
+    <p>Click <b>Select Hosts</b>. On the <b>Hosts (Free and Account)</b> tab, tick
+      every site you want your files on. Neembuu Uploader remembers the choice, so
+      you only come back here to change it.</p>
+    <figure class="wide">
+      <a href="guide/select-hosts.png"><img src="guide/select-hosts.png" width="739" height="509" alt="The host selection dialog on the Hosts (Free and Account) tab, with Catbox.moe, Litterbox.Catbox.moe and GoFile.io ticked"></a>
+      <figcaption>Three hosts are ticked. Close the dialog when you are done.</figcaption>
+    </figure>
+    <ul>
+      <li><b>Activate Plugins</b> lists the host plugins the app loads. A host must be ticked there before you can pick it on the other tabs.</li>
+      <li><b>Hosts (Account only)</b> lists the sites that only accept uploads from an account (<a href="#accounts">step 8</a>).</li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="queue">
+    <h2><span class="step">4</span> Add the files to the queue</h2>
+    <p>Click <b>Add to Queue</b>. Each file gets one row for each host you picked.
+      The first time, Neembuu Uploader asks whether to start uploading right away.</p>
+    <figure class="narrow">
+      <img src="guide/start-question.png" width="311" height="145" alt="A question dialog: Start queued uploads if any, with the buttons No and Yes">
+      <figcaption><b>Yes</b> starts uploading now. <b>No</b> leaves the files waiting in the queue.</figcaption>
+    </figure>
+    <figure class="wide">
+      <a href="guide/queue.png"><img src="guide/queue.png" width="1180" height="547" alt="The upload queue with six rows, two files times three hosts, all with the status Queued"></a>
+      <figcaption>Two files on three hosts make six uploads, all waiting.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" id="run">
+    <h2><span class="step">5</span> Run the queue</h2>
+    <ul>
+      <li><b>Start Queue</b> uploads the waiting rows from the top down.</li>
+      <li><b>Stop Further</b> lets the uploads in progress finish, then stops.</li>
+      <li><b>Max. no. of simultaneous uploads</b> sets how many uploads run at the same time.</li>
+      <li>The four arrows move the selected rows to the top, up, down or to the bottom of the queue, so they upload sooner or later.</li>
+    </ul>
+    <p>The <b>Status</b>, <b>Speed</b> and <b>Progress</b> columns show how each upload is going.</p>
+  </section>
+
+  <section class="wrap" id="links">
+    <h2><span class="step">6</span> Get your links</h2>
+    <p>When an upload finishes, its row shows <b>Upload Finished</b> and the links
+      the host gave back: the <b>Download URL</b> to share and, if the host has one,
+      the <b>Delete URL</b> to remove the file later. Hosts without delete links show <b>NA</b>.</p>
+    <figure class="wide">
+      <a href="guide/upload-finished.png"><img src="guide/upload-finished.png" width="1180" height="547" alt="The upload queue with one row: neembuu-uploader-test.txt, 79 bytes, GoFile.io, Upload Finished, 100%, a gofile.io download link and NA as delete URL"></a>
+      <figcaption>A finished upload to GoFile.io, with its download link.</figcaption>
+    </figure>
+    <p>Select one or more rows and right-click them:</p>
+    <figure class="wide">
+      <a href="guide/links-menu.png"><img src="guide/links-menu.png" width="1180" height="547" alt="The right-click menu on a finished upload: Copy Download URL, Copy Delete URL, Export Links, Go to Download URL, Remove from queue, Remove Finished, Stop Upload, Retry Upload"></a>
+      <figcaption>The right-click menu of the upload queue.</figcaption>
+    </figure>
+    <ul>
+      <li><b>Copy Download URL</b> and <b>Copy Delete URL</b> copy the links of the selected rows.</li>
+      <li><b>Export Links</b> saves the links to a text file.</li>
+      <li><b>Go to Download URL</b> opens the links in your browser.</li>
+      <li><b>Remove from queue</b> removes the selected rows; <b>Remove Finished</b> removes every finished upload.</li>
+      <li><b>Stop Upload</b> stops an upload in progress; <b>Retry Upload</b> uploads the selected rows again, for example after a failure.</li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="history">
+    <h2><span class="step">7</span> Find old uploads</h2>
+    <p>The <b>Upload History</b> tab keeps every finished upload with its links,
+      after you remove it from the queue and after you restart the app.</p>
+    <figure class="wide">
+      <a href="guide/upload-history.png"><img src="guide/upload-history.png" width="1180" height="668" alt="The Upload History tab: a toolbar of six buttons and a table with the columns File, Host, Download URL and Delete URL"></a>
+      <figcaption>The Upload History tab.</figcaption>
+    </figure>
+    <p>The toolbar buttons, from the left: <b>Copy Download URL</b>, <b>Copy Delete URL</b>,
+      <b>Go to Download URL</b>, <b>Export Links</b>, then <b>Remove Selected</b> and
+      <b>Clear History</b>. Hover over a button to see its name.</p>
+  </section>
+
+  <section class="wrap" id="accounts">
+    <h2><span class="step">8</span> Upload to your accounts</h2>
+    <p>With an account, the files go to your own space on the host, where you can
+      manage them later. Some hosts only accept uploads from an account.</p>
+    <figure class="wide">
+      <a href="guide/accounts.png"><img src="guide/accounts.png" width="1180" height="668" alt="The Accounts tab: a list of hosts, each with a Register New button and Username and Password fields, and a Save button"></a>
+      <figcaption>The Accounts tab.</figcaption>
+    </figure>
+    <p>On the <b>Accounts</b> tab, enter your username and password next to the host
+      and click <b>Save</b>. <b>Register New</b> opens the host's sign-up page. To
+      stop using an account, empty both fields and save.</p>
+  </section>
+
+  <section class="wrap" id="settings">
+    <h2>Settings</h2>
+    <figure class="wide">
+      <a href="guide/settings.png"><img src="guide/settings.png" width="1180" height="668" alt="The Settings tab, General page: Language, Theme, State and Diagnosis options"></a>
+      <figcaption>The Settings tab.</figcaption>
+    </figure>
+    <ul>
+      <li><b>Language</b>: change the language of the app.</li>
+      <li><b>Theme</b>: the look of the app; it changes after a restart.</li>
+      <li><b>Save queued links on exit</b> keeps waiting uploads for the next start.</li>
+      <li><b>Minimize to System Tray</b> keeps the app running in the tray when you minimize it.</li>
+      <li><b>Auto-retry failed uploads</b> tries failed uploads again by itself.</li>
+      <li><b>Enable logging reports to nu.log file</b> writes a log to attach when you <a href="https://github.com/Neembuu-Uploader/neembuu-uploader/issues">report a problem</a>.</li>
+      <li>The <b>Connection</b> page sets an HTTP proxy.</li>
+    </ul>
+  </section>
+
+  <p class="wrap note">Screenshots taken on macOS; the app looks much the same on
+    Windows and Linux.</p>
+</main>
+
+<footer class="wrap">
+  <p><a href="./">Back to the home page</a> ·
+    <a href="https://github.com/Neembuu-Uploader/neembuu-uploader">Neembuu Uploader on GitHub</a></p>
+</footer>
+</body>
+</html>
