@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neembuu Uploader: upload files to many file hosts at once</title>
+<meta name="description" content="Neembuu Uploader is a free, open-source Java application that uploads files to several file hosts at the same time and keeps track of their download and delete links.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free and open source · GPL v3</p>
+    <h1>Neembuu Uploader</h1>
+    <p class="lead">Upload files to many file hosts at the same time, then keep every
+      download and delete link in one place.</p>
+    <p class="actions">
+      <a class="button" href="#download">Download $version</a>
+      <a class="button secondary" href="$repo_url">Source on GitHub</a>
+    </p>
+    <p class="hosts" id="hosts" hidden></p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" id="download">
+    <h2>Download</h2>
+    <p class="release-line"><a href="$release_url">$release_name</a>,
+      released <time datetime="$release_iso">$release_date</time>.</p>
+    <ul class="downloads">
+$downloads
+    </ul>
+    <p class="note">The download marked “Any system with Java” works on Windows, macOS
+      and Linux, as long as Java is installed.</p>
+  </section>
+
+  <section class="wrap" id="features">
+    <h2>What it does</h2>
+    <ul class="features">
+      <li><strong>Drag and drop</strong> any number of files, or a whole folder with its subfolders.</li>
+      <li><strong>Upload in parallel</strong>, with a limit you choose on simultaneous uploads.</li>
+      <li><strong>Use your accounts</strong>: log in to hosts to upload into your own space.</li>
+      <li><strong>Keep your links</strong>: copy, open or export download and delete links, many at once.</li>
+      <li><strong>Retry and resume</strong> failed uploads; queued files are saved when you quit.</li>
+      <li><strong>Reorder the queue</strong> while it runs.</li>
+      <li><strong>Stays current</strong>: host plugins update themselves and you are told about new versions.</li>
+      <li><strong>Portable and cross-platform</strong>, in several languages, and it can sit in the tray.</li>
+    </ul>
+    <p><a href="https://www.youtube.com/watch?v=bcYNSEb5UdE">Watch how to use it on YouTube</a></p>
+  </section>
+
+  <section class="wrap" id="changes">
+    <h2>What's new in $version</h2>
+    <div class="notes">$notes</div>
+  </section>
+
+  <section class="wrap" id="history" $history_hidden>
+    <h2>Earlier releases</h2>
+$history
+    <p><a href="$releases_url">All releases</a></p>
+  </section>
+
+  <section class="wrap" id="contribute">
+    <h2>Get involved</h2>
+    <p>Found a host that no longer works, or want to add one?
+      <a href="$issues_url">Open an issue</a> or send a pull request on
+      <a href="$repo_url">GitHub</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>© $year Neembuu Uploader contributors. Released under the
+    <a href="$repo_url/blob/master/LICENSE">GNU GPL v3</a>.</p>
+</footer>
+
+<script>
+  // The host plugins are published on this same domain by the main
+  // repository's Plugins workflow; show how many there are.
+  fetch("/neembuu-uploader/updates/v3.1/index.json")
+    .then(function (response) { return response.ok ? response.json() : null; })
+    .then(function (index) {
+      if (!index || !Array.isArray(index.smallmodules) || !index.smallmodules.length) return;
+      var hosts = document.getElementById("hosts");
+      hosts.textContent = index.smallmodules.length + " file hosts supported";
+      hosts.hidden = false;
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>
