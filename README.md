@@ -27,6 +27,47 @@ releases. Its screenshots are in [`src/guide/`](src/guide/); they were painted
 from the app's own windows at twice their size, so keep any new ones at 2x and
 set `width` and `height` to half their pixel size.
 
+### Retake the screenshots
+
+[`tools/screenshots/take.sh`](tools/screenshots/take.sh) retakes them all, for
+example after a release that changes how the app looks. It needs a JDK, curl and
+python3, and runs only on a machine with a screen: the screenshots show the
+app's macOS look, so take them on a Mac.
+
+1. Download the release's "Any system with Java" archive and extract it (it is
+   a RAR: `brew install unar`, then `unar` it).
+2. Run the script with the `dist` folder it contains, the one that holds
+   `NeembuuUploader.jar`:
+
+   ```sh
+   tools/screenshots/take.sh ~/Downloads/dist
+   ```
+
+   The app's windows open for about a minute; leave them alone.
+3. Look at the new pictures in `src/guide/` before you commit them. The app
+   lists hosts in no fixed order, so check that the `alt` texts in
+   `src/guide.html` still name them in the right order. The script tells you
+   when a picture's size no longer matches its `width` and `height`.
+
+How it works:
+
+- The app runs with a new, empty home folder each time, so it shows the
+  first-start dialogs and your own settings and accounts never appear.
+- It gets the host plugins from the main repository's GitHub Pages site, and
+  stops if they are not there. `--plugins DIR` takes a local copy instead: the
+  `updates/v3.1` folder of the `github-pages` artifact of the main repository's
+  Plugins workflow.
+- [`Shots.java`](tools/screenshots/Shots.java) clicks through the app inside
+  the same Java process and paints each window to a PNG, so it needs no
+  screen-recording permission. It uses the app's internal field names, so a
+  release that renames them needs a matching change here.
+- **Nothing is uploaded.** The finished upload is drawn with the link from a
+  real upload of `neembuu-uploader-test.txt` to GoFile.io (`--link URL` changes
+  it). The script stops before the upload is sent if the app starts it, and
+  fails if the app contacted a file host during the run.
+
+## The `/neembuu-uploader/` path
+
 Do not add a top-level `neembuu-uploader/` folder here: that path belongs to the
 main repository's own GitHub Pages site, which serves the host plugins.
 
